@@ -26,7 +26,7 @@
 const SITE = {
   /* Client gameplay GIFs stay hidden until Revo has OK'd them in writing.
      When it has: add the client-media files to media/, then set this to true. */
-  showClientMedia: false,
+  showClientMedia: true,
   name: "Samin Mohammed",
   role: "Gameplay Systems Programmer",
   intro:
