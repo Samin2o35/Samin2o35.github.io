@@ -20,11 +20,12 @@
   }
   // Use the GIF if it exists, else the cover, else the placeholder.
   function media(p) {
+    if (p.kind === "client" && !SITE.showClientMedia) return placeholder(p);
     const m = p.media || {};
     const srcs = [m.gif, m.cover].filter(Boolean);
     if (!srcs.length) return placeholder(p);
     const attrs = srcs.map((s, i) => `data-src${i}="${esc(s)}"`).join(" ");
-    const fit = m.fit === "contain" ? " contain" : "";
+    const fit = m.fit === "contain" || p.kind === "client" ? " contain" : "";
     return `<div class="media-wrap">${placeholder(p)}<img class="${fit.trim()}" alt="${esc(p.title)} gameplay" loading="lazy" ${attrs} data-i="0" src="${esc(srcs[0])}"></div>`;
   }
   document.addEventListener(
@@ -67,7 +68,7 @@
         <p class="tagline">${esc(p.tagline)}</p>
         ${p.credits ? `<p class="credits">${esc(p.credits)}</p>` : ""}
         ${p.systems && p.systems.length ? `<ul class="systems">${p.systems.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
-        ${p.story ? `<div class="story"><p><b>Problem.</b> ${esc(p.story.problem)}</p><p><b>Fix.</b> ${esc(p.story.solution)}</p></div>` : ""}
+        ${p.story ? `<div class="story"><p><b>Problem.</b> ${esc(p.story.problem)}</p><p><b>Solution.</b> ${esc(p.story.solution)}</p></div>` : ""}
         <div class="actions">${btn(p.play, "Play in browser ▸", "primary")}${btn(p.repo, "Source")}</div>
       </div>
     </article>`
@@ -86,7 +87,7 @@
         <h3>${esc(p.title)}</h3>
         <p class="tagline">${esc(p.tagline)}</p>
         <ul class="systems">${(p.systems || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
-        ${p.story ? `<div class="story"><p><b>Problem.</b> ${esc(p.story.problem)}</p><p><b>Fix.</b> ${esc(p.story.solution)}</p></div>` : ""}
+        ${p.story ? `<div class="story"><p><b>Problem.</b> ${esc(p.story.problem)}</p><p><b>Solution.</b> ${esc(p.story.solution)}</p></div>` : ""}
         <p class="credits">${esc(p.credits)} · ${esc(p.tech)}</p>
       </div>
     </article>`
@@ -97,7 +98,7 @@
   const cat = PROJECTS.filter((p) => p.kind === "client" && !p.featured);
   const inFeatured = fc.reduce((n, p) => n + (p.builds || 1), 0);
   const total = inFeatured + cat.length;
-  $("catalogue-title").textContent = `${total} playables shipped: ${inFeatured} in the systems above, plus these ${cat.length}`;
+  $("catalogue-title").textContent = `${total} playables shipped: ${inFeatured} above, and these ${cat.length}`;
   const groups = {};
   cat.forEach((p) => (groups[p.client] = groups[p.client] || []).push(p));
   $("catalogue-list").innerHTML = Object.entries(groups)

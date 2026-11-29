@@ -39,8 +39,15 @@ Example: Hands of Fate → `media/hands-of-fate/cover.png` and `media/hands-of-f
 **Making a GIF:** record with Xbox Game Bar (Win+Alt+R) or OBS, then
 `ffmpeg -i clip.mp4 -vf "fps=15,scale=800:-1:flags=lanczos" play.gif`, or use ScreenToGif.
 
-**Client work:** don't add client images or GIFs until Abdullah has OK'd it in writing.
-Until then the coloured placeholders are the safe choice.
+**Client work:** the GIFs for the 11 featured client projects are ready, in the separate
+`client-media.zip`. They are deliberately **not** in this site package. When Abdullah has
+OK'd showing them in writing:
+1. Unzip `client-media.zip` and copy its `media` folder's contents into this repo's `media` folder.
+2. In `data.js`, change `showClientMedia: false` to `showClientMedia: true`.
+3. Commit and push.
+
+Until then the coloured placeholders show instead. Don't upload the client GIFs to the
+repo early: a public repo makes every file in it public, even ones the page doesn't show.
 
 ---
 
@@ -52,9 +59,6 @@ Until then the coloured placeholders are the safe choice.
 3. Upload the new `data.js` to the repo (Add file → Upload files, same name replaces it).
 4. The site updates in a minute or two.
 
-**Still to fill in** (search `data.js` for `TODO`):
-- FaceDrop: credits line, systems, problem/fix, year.
-- Hungry Bar: credits line, systems, problem/fix, year, engine.
 
 ---
 
