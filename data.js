@@ -123,6 +123,7 @@ const PROJECTS = [
   },
   {
     slug: "pimd-state-machine",
+    builds: 2,
     title: "Hierarchical State Machine",
     kind: "client",
     featured: true,
@@ -199,6 +200,7 @@ const PROJECTS = [
   },
   {
     slug: "two-dots-engine",
+    builds: 5,
     title: "One Engine, Five Games",
     kind: "client",
     featured: true,
@@ -217,6 +219,7 @@ const PROJECTS = [
   },
   {
     slug: "got-legends",
+    builds: 2,
     title: "Match-3 Combat",
     kind: "client",
     featured: true,
@@ -286,7 +289,6 @@ const PROJECTS = [
     ["Words With Friends", ["Power Wash"]],
     ["Enchanted Inn", ["Egg Sort"]],
     ["MoneyTime", ["Cash Slither", "Dollar Dash", "Darts", "Scratch Card"]],
-    ["Other titles", ["Findoku", "Jewel Heist Origins", "Mobile Legends"]],
   ].flatMap(([client, titles]) =>
     titles.map((t) => ({
       slug: (client + "-" + t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),

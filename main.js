@@ -94,8 +94,9 @@
 
   // Catalogue, grouped by client
   const cat = PROJECTS.filter((p) => p.kind === "client" && !p.featured);
-  const total = PROJECTS.filter((p) => p.kind === "client").length;
-  $("catalogue-title").textContent = `${total} playables shipped: the ${total - cat.length} above, plus these`;
+  const inFeatured = fc.reduce((n, p) => n + (p.builds || 1), 0);
+  const total = inFeatured + cat.length;
+  $("catalogue-title").textContent = `${total} playables shipped: ${inFeatured} in the systems above, plus these ${cat.length}`;
   const groups = {};
   cat.forEach((p) => (groups[p.client] = groups[p.client] || []).push(p));
   $("catalogue-list").innerHTML = Object.entries(groups)
