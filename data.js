@@ -67,38 +67,57 @@ const PROJECTS = [
     },
     play: "https://samin2o35.itch.io/hands-of-fate",
     repo: "",
-    media: { cover: "media/hands-of-fate/cover.png", gif: "media/hands-of-fate/play.gif" },
+    media: { cover: "media/hands-of-fate/cover.png", gif: "media/hands-of-fate/play.gif", fit: "contain" },
   },
   {
     slug: "face-drop",
     title: "FaceDrop",
     kind: "original",
     featured: true,
-    pending: true, // TODO: role/credits line, systems, story, year — details to come
     tagline:
       "A color puzzle: drag each burning hole over faces of its color. Every ten levels a new troublemaker face changes the rules.",
-    credits: "", // TODO: fill in role line once details are ready
-    tech: "Cocos Creator · Web",
+    credits:
+      "Solo developer: game and level design, engine integration, playtesting and release · Code AI-assisted (Claude) to my design · Faces: Kenney (CC0)",
+    tech: "Cocos Creator 3.8 · TypeScript · Web",
     year: "2026",
-    systems: [],
+    systems: [
+      "Rules, solver, difficulty analysis and level generator in plain TypeScript with no engine code",
+      "90 levels stored as one line of data each; every generated board is proven solvable by an exact solver, and the winning moves drive the hint hand",
+      "Difficulty measured, not guessed: how many rounds of unlocking a board needs, and how often random play gets stuck",
+      "Seven twists (sleepy faces, crates, arrow holes, keys, clingy pairs, shy faces, bombs) plug into one behaviour registry, so the game, solver and generator all pick them up at once",
+      "Flames and vortices from one shader: scrolling noise cut against distance fields generated at runtime, with a low-effects fallback",
+      "62 tests, including every level won by simulated touch; one project builds both the full game and a playable ad",
+    ],
+    story: {
+      problem: "Hand-made levels don't scale, and random boards can be unsolvable or trivially easy.",
+      solution:
+        "Levels are generated tier by tier, each one played to the end by a solver; unproven boards are thrown away, and difficulty targets keep each tier on track.",
+    },
     play: "https://samin2o35.itch.io/face-drop",
     repo: "",
-    media: { cover: "media/face-drop/cover.png", gif: "media/face-drop/play.gif" },
+    media: { cover: "media/face-drop/cover.png", gif: "media/face-drop/play.gif", fit: "contain" },
   },
   {
     slug: "hungry-bar",
     title: "Hungry Bar",
     kind: "original",
     featured: true,
-    pending: true, // TODO: role/credits line, systems, story, year — details to come
-    tagline: "Run a conveyor-belt bar. Feed the queue. Build a food empire.",
-    credits: "", // TODO: fill in role line once details are ready
-    tech: "Web",
+    tagline:
+      "An idle restaurant tycoon: customers take a seat, plates ride the conveyor belt, and every upgrade makes the bar busier.",
+    credits:
+      "Solo developer: game design, economy balancing, engine integration, playtesting and release · Code AI-assisted (Claude) to my design · Art & Spine animation: licensed asset pack",
+    tech: "Cocos Creator 3.8 · TypeScript · Spine · Web",
     year: "2026",
-    systems: [],
+    systems: [
+      "The restaurant as a pure-logic simulation: customers walk in, sit, wait for a plate on the looping belt, eat and pay; chefs cook only when someone is waiting",
+      "The simulation reports events each tick, and the view just animates them",
+      "Full idle economy from one config file: seat, price and speed upgrades, chef hiring, dish levels, multiple restaurants, XP, boosts and offline earnings",
+      "A greedy bot plays the real simulation to time each milestone and check the balance",
+      "Version-tolerant saves that repair old or damaged data instead of crashing",
+    ],
     play: "https://samin2o35.itch.io/hungry-bar",
     repo: "",
-    media: { cover: "media/hungry-bar/cover.png", gif: "media/hungry-bar/play.gif" },
+    media: { cover: "media/hungry-bar/cover.png", gif: "media/hungry-bar/play.gif", fit: "contain" },
   },
 
   /* ---------------- FEATURED CLIENT WORK (systems) ---------------- */

@@ -24,7 +24,8 @@
     const srcs = [m.gif, m.cover].filter(Boolean);
     if (!srcs.length) return placeholder(p);
     const attrs = srcs.map((s, i) => `data-src${i}="${esc(s)}"`).join(" ");
-    return `<div class="media-wrap">${placeholder(p)}<img alt="${esc(p.title)}" loading="lazy" ${attrs} data-i="0" src="${esc(srcs[0])}"></div>`;
+    const fit = m.fit === "contain" ? " contain" : "";
+    return `<div class="media-wrap">${placeholder(p)}<img class="${fit.trim()}" alt="${esc(p.title)} gameplay" loading="lazy" ${attrs} data-i="0" src="${esc(srcs[0])}"></div>`;
   }
   document.addEventListener(
     "error",
