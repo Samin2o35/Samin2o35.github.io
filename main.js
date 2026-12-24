@@ -55,6 +55,57 @@
   $("footer-links").innerHTML = linkRow;
   $("year").textContent = new Date().getFullYear();
 
+  // Before/after slider. Only the chosen pair of pictures is loaded.
+  function compare(p) {
+    const c = p.compare;
+    if (!c || !c.shots || !c.shots.length) return "";
+    const [name, label] = c.shots[0];
+    const img = (cls, when) =>
+      `<img class="${cls}" alt="${esc(p.title)}, ${esc(label)}: ${esc(c[when])}" loading="lazy" draggable="false" src="${esc(c.folder + name)}_${when}.webp">`;
+    return `
+      <div class="compare" data-slug="${esc(p.slug)}">
+        <h4>${esc(c.title)}</h4>
+        ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
+        <div class="shots" role="group" aria-label="Choose a screen">${c.shots
+          .map(([n, l], i) => `<button type="button" data-shot="${esc(n)}" aria-pressed="${i === 0}">${esc(l)}</button>`)
+          .join("")}</div>
+        <div class="ba">
+          ${img("ba-after", "after")}${img("ba-before", "before")}
+          <span class="ba-tag">${esc(c.before)}</span><span class="ba-tag right">${esc(c.after)}</span>
+          <i class="ba-line"></i>
+          <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Slide between ${esc(c.before)} and ${esc(c.after)}">
+        </div>
+        ${c.page ? `<a class="ba-all" href="${esc(c.page)}" target="_blank" rel="noopener">See all ${c.shots.length} screens on one page</a>` : ""}
+      </div>`;
+  }
+  function wireCompare(el) {
+    const p = PROJECTS.find((x) => x.slug === el.dataset.slug);
+    const c = p.compare, ba = el.querySelector(".ba"), range = ba.querySelector("input");
+    const set = (v) => {
+      v = Math.max(0, Math.min(100, v));
+      range.value = v;
+      ba.style.setProperty("--x", v + "%");
+    };
+    const at = (e) => {
+      const r = ba.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    };
+    range.addEventListener("input", () => set(+range.value));
+    range.addEventListener("pointerdown", (e) => { range.setPointerCapture(e.pointerId); at(e); });
+    range.addEventListener("pointermove", (e) => { if (e.buttons) at(e); });
+    el.querySelectorAll("[data-shot]").forEach((b) =>
+      b.addEventListener("click", () => {
+        el.querySelectorAll("[data-shot]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        for (const when of ["before", "after"]) {
+          const im = ba.querySelector(".ba-" + when);
+          im.src = `${c.folder}${b.dataset.shot}_${when}.webp`;
+          im.alt = `${p.title}, ${b.textContent}: ${c[when]}`;
+        }
+        set(50);
+      })
+    );
+  }
+
   // Original games
   const originals = PROJECTS.filter((p) => p.kind === "original");
   $("originals").innerHTML = originals
@@ -71,9 +122,12 @@
         ${p.story ? `<div class="story"><p><b>Problem.</b> ${esc(p.story.problem)}</p><p><b>Solution.</b> ${esc(p.story.solution)}</p></div>` : ""}
         <div class="actions">${btn(p.play, "Play in browser ▸", "primary")}${btn(p.repo, "Source")}</div>
       </div>
+      ${compare(p)}
     </article>`
     )
     .join("");
+
+  document.querySelectorAll(".compare").forEach(wireCompare);
 
   // Featured client systems
   const fc = PROJECTS.filter((p) => p.kind === "client" && p.featured);

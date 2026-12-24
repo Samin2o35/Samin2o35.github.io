@@ -18,6 +18,9 @@
     repo      GitHub link, or ""
     media     { cover: "media/<slug>/cover.png", gif: "media/<slug>/play.gif" }
               Missing files are fine: a placeholder is drawn instead.
+    compare   a before/after slider under the project (optional, original games only):
+              { folder, before, after, page, shots: [[name, label], ...] }
+              Each shot needs <folder><name>_before.webp and <folder><name>_after.webp, same size.
     pending   true = details still to be filled in (shows no systems/story yet)
 
   To add a new game: copy an existing block, change the fields, save, push to GitHub.
@@ -57,10 +60,11 @@ const PROJECTS = [
     year: "2026",
     systems: [
       "Game rules kept separate from the engine, so the same random seed always replays the same run",
-      "123 automated tests, and a bot that plays thousands of fights to check the balance",
-      "Hits that feel heavy: a short freeze, screen shake and a flinch on big hits",
-      "The pixel-art interface is drawn by code, so it matches the card art exactly",
-      "Saves your run, with a full settings menu",
+      "147 automated tests, and a bot that plays thousands of fights to check the balance",
+      "While you drag a card, the table shows which hands it would make or break before you let go",
+      "Hits that feel heavy: one big suit-shaped blow per hand, screen shake, and a short freeze on the last hit",
+      "The pixel-art interface is drawn by code to match the card art",
+      "Saves your run, with options for larger text, softer flashes and less screen shake",
     ],
     story: {
       problem:
@@ -71,6 +75,18 @@ const PROJECTS = [
     play: "https://samin2o35.itch.io/hands-of-fate",
     repo: "",
     media: { cover: "media/hands-of-fate/cover.png", gif: "media/hands-of-fate/play.gif", fit: "contain" },
+    compare: {
+      title: "The December redesign",
+      note: "After the November release I went through every screen again: bigger text, nothing hidden in drawers, and a look of its own. Drag the line to compare.",
+      folder: "hof-before-after/img/",
+      before: "November",
+      after: "December",
+      page: "hof-before-after/",
+      shots: [
+        ["plan", "Planning"], ["fight", "Fight"], ["forge", "Forge"], ["boss", "King"], ["title", "Title"],
+        ["view", "Their table"], ["won", "Round won"], ["over", "Run over"], ["opt", "Options"], ["aces", "Aces"],
+      ],
+    },
   },
   {
     slug: "face-drop",

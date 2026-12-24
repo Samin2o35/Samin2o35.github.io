@@ -60,6 +60,15 @@ repo early: a public repo makes every file in it public, even ones the page does
 4. The site updates in a minute or two.
 
 
+### Before/after slider
+
+Hands of Fate has a `compare` block in `data.js`: a slider with one button per screen.
+Its pictures are in `hof-before-after/img/`, two per screen (`plan_before.webp`, `plan_after.webp`).
+Any original game can have one: copy the `compare` block and point `folder` at its pictures.
+
+The `hof-before-after` folder is also a page of its own, at
+https://samin2o35.github.io/hof-before-after/ (the itch.io devlog links to it). Keep its name.
+
 ---
 
 ## Part 4 — Client builds and the password
