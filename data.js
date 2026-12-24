@@ -18,7 +18,7 @@
     repo      GitHub link, or ""
     media     { cover: "media/<slug>/cover.png", gif: "media/<slug>/play.gif" }
               Missing files are fine: a placeholder is drawn instead.
-    compare   a before/after slider under the project (optional, original games only):
+    compare   a before/after slider, on a second page of the project's card (optional, original games only):
               { folder, before, after, page, shots: [[name, label], ...] }
               Each shot needs <folder><name>_before.webp and <folder><name>_after.webp, same size.
     pending   true = details still to be filled in (shows no systems/story yet)

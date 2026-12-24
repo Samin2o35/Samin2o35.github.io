@@ -63,8 +63,7 @@
     const img = (cls, when) =>
       `<img class="${cls}" alt="${esc(p.title)}, ${esc(label)}: ${esc(c[when])}" loading="lazy" draggable="false" src="${esc(c.folder + name)}_${when}.webp">`;
     return `
-      <div class="compare" data-slug="${esc(p.slug)}">
-        <h4>${esc(c.title)}</h4>
+      <div class="compare" data-slug="${esc(p.slug)}" hidden>
         ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
         <div class="shots" role="group" aria-label="Choose a screen">${c.shots
           .map(([n, l], i) => `<button type="button" data-shot="${esc(n)}" aria-pressed="${i === 0}">${esc(l)}</button>`)
@@ -77,6 +76,25 @@
         </div>
         ${c.page ? `<a class="ba-all" href="${esc(c.page)}" target="_blank" rel="noopener">See all ${c.shots.length} screens on one page</a>` : ""}
       </div>`;
+  }
+  // A project with a slider has two pages in its card: the game, and the slider.
+  function pages(p) {
+    if (!p.compare) return "";
+    return `<div class="pages" role="group" aria-label="${esc(p.title)}: choose a page">
+        <button type="button" data-page="game" aria-pressed="true">The game</button>
+        <button type="button" data-page="compare" aria-pressed="false">${esc(p.compare.title)}</button>
+      </div>`;
+  }
+  function wirePages(bar) {
+    const card = bar.parentNode;
+    bar.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-page]");
+      if (!b) return;
+      bar.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      const second = b.dataset.page === "compare";
+      card.querySelector(".compare").hidden = !second;
+      card.querySelector(".feature-media").hidden = card.querySelector(".feature-body").hidden = second;
+    });
   }
   function wireCompare(el) {
     const p = PROJECTS.find((x) => x.slug === el.dataset.slug);
@@ -112,6 +130,7 @@
     .map(
       (p) => `
     <article class="feature">
+      ${pages(p)}
       <div class="feature-media">${media(p)}</div>
       <div class="feature-body">
         <div class="meta">${esc(p.tech)} · ${esc(p.year)}</div>
@@ -128,6 +147,7 @@
     .join("");
 
   document.querySelectorAll(".compare").forEach(wireCompare);
+  document.querySelectorAll(".pages").forEach(wirePages);
 
   // Featured client systems
   const fc = PROJECTS.filter((p) => p.kind === "client" && p.featured);

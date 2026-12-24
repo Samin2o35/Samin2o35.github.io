@@ -62,7 +62,8 @@ repo early: a public repo makes every file in it public, even ones the page does
 
 ### Before/after slider
 
-Hands of Fate has a `compare` block in `data.js`: a slider with one button per screen.
+Hands of Fate has a `compare` block in `data.js`. It gives the card a second page ("The December
+redesign") with a slider and one button per screen.
 Its pictures are in `hof-before-after/img/`, two per screen (`plan_before.webp`, `plan_after.webp`).
 Any original game can have one: copy the `compare` block and point `folder` at its pictures.
 

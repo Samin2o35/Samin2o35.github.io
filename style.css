@@ -106,10 +106,18 @@ section { padding: 56px 0; border-top: 1px solid var(--line); }
 .feature:nth-child(even) .feature-media { order: 2; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 
-/* Before/after slider, across the full width of a project */
-.compare { grid-column: 1 / -1; order: 3; min-width: 0; padding: 24px 26px 26px; border-top: 1px solid var(--line); }
-.compare h4 { margin: 0; font-size: 18px; }
-.compare .note { margin: 4px 0 16px; font-size: 15px; }
+/* Two pages in one project card: the game, and its before/after slider */
+.feature [hidden] { display: none; }
+.pages { grid-column: 1 / -1; order: -1; display: flex; gap: 4px; padding: 0 20px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+.pages button {
+  font: 500 15px var(--sans); color: var(--muted); cursor: pointer;
+  padding: 13px 12px 11px; border: 0; border-bottom: 3px solid transparent; background: none;
+}
+.pages button:hover { color: var(--text); }
+.pages button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--accent); }
+.pages button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
+.compare { grid-column: 1 / -1; min-width: 0; padding: 20px 26px 22px; }
+.compare .note { margin: 0 0 14px; max-width: none; font-size: 15px; }
 .shots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .shots button {
   font: 500 14px var(--sans); color: var(--muted); cursor: pointer;
